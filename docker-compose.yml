@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  security-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: security-mcp-server
+    
+    # Security settings
+    security_opt:
+      - no-new-privileges:true
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - NET_BIND_SERVICE
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+    
+    # Environment variables
+    environment:
+      # Network ranges that can be scanned (customize for your environment)
+      - ALLOWED_NETWORKS=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+      # Maximum command timeout in seconds
+      - MAX_TIMEOUT=300
+      # Enable aggressive scanning options (use with caution)
+      - ENABLE_AGGRESSIVE=false
+      # Python environment
+      - PYTHONUNBUFFERED=1
+      
+    # Port mapping (adjust based on your MCP server configuration)
+    ports:
+      - "5001:5000"
+    
+    # Volumes for persistent data and logs
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+      - ./wordlists:/app/wordlists:ro
+      
+    # Network configuration
+    networks:
+      - mcp_network
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  mcp_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

@@ -1,0 +1,25 @@
+# MCP Server framework
+fastmcp>=0.1.0
+
+# Validation and utilities
+validators>=0.20.0
+ipaddress>=1.0.23
+
+# Async support (if needed)
+asyncio>=3.4.3
+
+# JSON handling
+jsonschema>=4.0.0
+
+# Logging enhancements
+colorlog>=6.7.0
+
+# Security and input validation
+python-dotenv>=1.0.0
+
+# Type hints support
+typing-extensions>=4.5.0
+
+# Additional utilities
+click>=8.0.0
+pydantic>=2.0.0
